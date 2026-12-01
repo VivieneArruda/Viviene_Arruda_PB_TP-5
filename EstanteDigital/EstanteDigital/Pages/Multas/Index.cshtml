@@ -1,0 +1,62 @@
+@page
+@model EstanteDigital.Pages.Multas.IndexModel
+@{
+    ViewData["Title"] = "Multas";
+    var cultura = new CultureInfo("pt-BR");
+}
+
+<h1 class="titulo-pagina">Multas</h1>
+
+<div class="ficha">
+    <span class="rotulo">Total pendente:</span>
+    <span class="numero-card @(Model.TotalPendente > 0 ? "alerta" : "")">@Model.TotalPendente.ToString("C", cultura)</span>
+</div>
+
+@if (Model.Multas.Count == 0)
+{
+    <p>Nenhuma multa registrada.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Leitor</th>
+                <th>Livro</th>
+                <th>Dias de atraso</th>
+                <th>Valor</th>
+                <th>Situação</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var multa in Model.Multas)
+            {
+                <tr>
+                    <td>@multa.Leitor?.Nome</td>
+                    <td>@multa.Emprestimo?.Exemplar?.Livro?.Titulo</td>
+                    <td>@multa.DiasAtraso</td>
+                    <td>@multa.Valor.ToString("C", cultura)</td>
+                    <td>
+                        @if (multa.Paga)
+                        {
+                            <span class="selo selo-disponivel">Paga</span>
+                        }
+                        else
+                        {
+                            <span class="selo selo-atraso">Pendente</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        @if (!multa.Paga)
+                        {
+                            <form method="post" asp-page-handler="Pagar" asp-route-id="@multa.Id">
+                                <button type="submit" class="btn btn-sm btn-principal">Pagar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

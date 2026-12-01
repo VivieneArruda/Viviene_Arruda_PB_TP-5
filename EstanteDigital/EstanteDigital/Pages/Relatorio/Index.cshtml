@@ -1,0 +1,59 @@
+@page
+@model EstanteDigital.Pages.Relatorio.IndexModel
+@{
+    ViewData["Title"] = "Relatório";
+    var cultura = new CultureInfo("pt-BR");
+}
+
+<h1 class="titulo-pagina">Relatório do acervo</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Categoria</th>
+            <th>Disponíveis</th>
+            <th>Emprestados</th>
+            <th>Em atraso</th>
+            <th>Reservas ativas</th>
+            <th>Multas pendentes</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Itens)
+        {
+            <tr>
+                <td>@item.Categoria</td>
+                <td>@item.Disponiveis</td>
+                <td>@item.Emprestados</td>
+                <td class="@(item.EmAtraso > 0 ? "texto-multa" : "")">@item.EmAtraso</td>
+                <td>@item.ReservasAtivas</td>
+                <td>@item.MultasPendentes.ToString("C", cultura)</td>
+            </tr>
+        }
+        <tr class="linha-total">
+            <td>Total</td>
+            <td>@Model.Itens.Sum(i => i.Disponiveis)</td>
+            <td>@Model.Itens.Sum(i => i.Emprestados)</td>
+            <td>@Model.Itens.Sum(i => i.EmAtraso)</td>
+            <td>@Model.Itens.Sum(i => i.ReservasAtivas)</td>
+            <td>@Model.Itens.Sum(i => i.MultasPendentes).ToString("C", cultura)</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4 class="mt-4">Mais emprestados</h4>
+@if (Model.MaisEmprestados.Count == 0)
+{
+    <p>Nenhum empréstimo registrado.</p>
+}
+else
+{
+    <div class="ficha col-md-6">
+        <ol class="mb-0">
+            @foreach (var item in Model.MaisEmprestados)
+            {
+                <li>@item.Titulo - @item.Quantidade @(item.Quantidade == 1 ? "empréstimo" : "empréstimos")</li>
+            }
+        </ol>
+    </div>
+}

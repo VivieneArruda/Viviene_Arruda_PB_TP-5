@@ -1,0 +1,26 @@
+@page "{id:int}"
+@model EstanteDigital.Pages.Leitores.AvisosModel
+@{
+    ViewData["Title"] = "Avisos";
+}
+
+<h1 class="titulo-pagina">Avisos de @Model.Leitor.Nome</h1>
+
+<p class="rotulo">E-mails enviados para @Model.Leitor.Email</p>
+
+@if (Model.Avisos.Count == 0)
+{
+    <p>Nenhum aviso enviado para este leitor.</p>
+}
+else
+{
+    @foreach (var aviso in Model.Avisos)
+    {
+        <div class="ficha">
+            <div class="rotulo">@aviso.DataEnvio.ToString("dd/MM/yyyy HH:mm")</div>
+            <div>@aviso.Mensagem</div>
+        </div>
+    }
+}
+
+<a asp-page="Index" class="btn btn-secundario">Voltar aos leitores</a>

@@ -1,0 +1,38 @@
+@page "{id:int}"
+@model EstanteDigital.Pages.Acervo.EditarModel
+@{
+    ViewData["Title"] = "Editar livro";
+}
+
+<h1 class="titulo-pagina">Editar livro</h1>
+
+<div class="ficha col-md-8">
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Livro.Titulo" class="form-label">Título</label>
+            <input asp-for="Livro.Titulo" class="form-control" />
+            <span asp-validation-for="Livro.Titulo" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Livro.Autor" class="form-label">Autor</label>
+            <input asp-for="Livro.Autor" class="form-control" />
+            <span asp-validation-for="Livro.Autor" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Livro.Isbn" class="form-label">ISBN</label>
+            <input asp-for="Livro.Isbn" class="form-control" />
+            <span asp-validation-for="Livro.Isbn" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Livro.CategoriaId" class="form-label">Categoria</label>
+            <select asp-for="Livro.CategoriaId" asp-items="Model.Categorias" class="form-select"></select>
+        </div>
+        <button type="submit" class="btn btn-principal">Salvar</button>
+        <a asp-page="Detalhes" asp-route-id="@Model.Livro.Id" class="btn btn-secundario">Cancelar</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,61 @@
+@page
+@model EstanteDigital.Pages.Devolucao.IndexModel
+@{
+    ViewData["Title"] = "Devolução";
+}
+
+<h1 class="titulo-pagina">Devolução</h1>
+
+<div class="ficha">
+    <form method="post">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-6">
+                <label asp-for="CodigoBarras" class="form-label">Código de barras do exemplar</label>
+                <input asp-for="CodigoBarras" class="form-control campo-grande" placeholder="EX-TEC-001" autofocus list="codigos" />
+                <datalist id="codigos">
+                    @foreach (var emprestimo in Model.Emprestados)
+                    {
+                        <option value="@emprestimo.Exemplar?.CodigoBarras"></option>
+                    }
+                </datalist>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="DataDevolucao" class="form-label">Data da devolução</label>
+                <input asp-for="DataDevolucao" type="date" class="form-control campo-grande" />
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-principal btn-lg w-100">Registrar devolução</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<h4>Exemplares emprestados no momento</h4>
+@if (Model.Emprestados.Count == 0)
+{
+    <p>Nenhum exemplar emprestado.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Livro</th>
+                <th>Leitor</th>
+                <th>Data prevista</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var emprestimo in Model.Emprestados)
+            {
+                <tr>
+                    <td>@emprestimo.Exemplar?.CodigoBarras</td>
+                    <td>@emprestimo.Exemplar?.Livro?.Titulo</td>
+                    <td>@emprestimo.Leitor?.Nome</td>
+                    <td class="@(emprestimo.EstaAtrasado(DateTime.Today) ? "texto-multa" : "")">@emprestimo.DataPrevistaDevolucao.ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

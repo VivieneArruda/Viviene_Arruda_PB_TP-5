@@ -1,0 +1,16 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Erro";
+}
+
+<h1 class="titulo-pagina">Ocorreu um erro</h1>
+
+<div class="ficha">
+    <p>Não foi possível concluir a operação. Tente novamente.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="rotulo">Código da requisição: <code>@Model.RequestId</code></p>
+    }
+    <a href="/" class="btn btn-principal">Voltar ao balcão</a>
+</div>

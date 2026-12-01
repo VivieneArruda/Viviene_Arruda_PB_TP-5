@@ -1,0 +1,21 @@
+@model string
+@{
+    var classe = "selo-disponivel";
+    var texto = "Disponível";
+    if (Model == "EMPRESTADO")
+    {
+        classe = "selo-emprestado";
+        texto = "Emprestado";
+    }
+    else if (Model == "RESERVADO")
+    {
+        classe = "selo-reservado";
+        texto = "Reservado";
+    }
+    else if (Model == "ATRASO")
+    {
+        classe = "selo-atraso";
+        texto = "Em atraso";
+    }
+}
+<span class="selo @classe">@texto</span>

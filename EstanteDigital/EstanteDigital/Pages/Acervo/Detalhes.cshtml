@@ -1,0 +1,101 @@
+@page "{id:int}"
+@model EstanteDigital.Pages.Acervo.DetalhesModel
+@{
+    ViewData["Title"] = Model.Livro.Titulo;
+}
+
+<h1 class="titulo-pagina">@Model.Livro.Titulo</h1>
+
+<div class="ficha">
+    <div><span class="rotulo">Autor:</span> @Model.Livro.Autor</div>
+    <div><span class="rotulo">Categoria:</span> @Model.Livro.Categoria?.Nome</div>
+    <div><span class="rotulo">ISBN:</span> @(string.IsNullOrEmpty(Model.Livro.Isbn) ? "-" : Model.Livro.Isbn)</div>
+    <div><span class="rotulo">Disponíveis:</span> @Model.Livro.Exemplares.Count(e => e.Situacao == "DISPONIVEL")/@Model.Livro.Exemplares.Count</div>
+</div>
+
+@if (Model.SemExemplarLivre)
+{
+    <div class="ficha destaque-fila">
+        <strong>Todos os exemplares estão emprestados.</strong>
+        <p class="mb-2">Você pode entrar na fila de reserva com o leitor escolhido.</p>
+        <form method="post" asp-page-handler="Reservar" asp-route-id="@Model.Livro.Id">
+            <input type="hidden" asp-for="LeitorId" />
+            <button type="submit" class="btn btn-principal">Entrar na fila</button>
+        </form>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Exemplares</h4>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var exemplar in Model.Livro.Exemplares.OrderBy(e => e.CodigoBarras))
+                {
+                    <tr>
+                        <td>@exemplar.CodigoBarras</td>
+                        <td><partial name="_Selo" model="exemplar.Situacao" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="ficha">
+            <h5>Adicionar exemplar</h5>
+            <form method="post" asp-page-handler="AdicionarExemplar" asp-route-id="@Model.Livro.Id" class="d-flex gap-2">
+                <input asp-for="CodigoBarras" class="form-control" placeholder="Código de barras" maxlength="20" />
+                <button type="submit" class="btn btn-secundario">Adicionar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <h4>Fila de reservas</h4>
+        @if (Model.Fila.Count == 0)
+        {
+            <p>Nenhuma reserva ativa.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Posição</th>
+                        <th>Leitor</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var reserva in Model.Fila)
+                    {
+                        <tr>
+                            <td>@reserva.PosicaoFila</td>
+                            <td>@reserva.Leitor?.Nome</td>
+                            <td>@reserva.DataReserva.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <div class="ficha">
+            <h5>Empréstimo ou reserva</h5>
+            <form method="post" asp-route-id="@Model.Livro.Id">
+                <div class="mb-2">
+                    <label asp-for="LeitorId" class="form-label">Leitor</label>
+                    <select asp-for="LeitorId" asp-items="Model.Leitores" class="form-select"></select>
+                </div>
+                <button type="submit" asp-page-handler="Emprestar" class="btn btn-principal">Emprestar</button>
+                <button type="submit" asp-page-handler="Reservar" class="btn btn-secundario">Entrar na fila</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<a asp-page="Index" class="btn btn-secundario">Voltar ao acervo</a>

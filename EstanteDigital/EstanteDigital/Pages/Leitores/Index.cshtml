@@ -1,0 +1,52 @@
+@page
+@model EstanteDigital.Pages.Leitores.IndexModel
+@{
+    ViewData["Title"] = "Leitores";
+    var cultura = new CultureInfo("pt-BR");
+}
+
+<div class="d-flex justify-content-between align-items-center titulo-pagina">
+    <h1 class="mb-0">Leitores</h1>
+    <a asp-page="Criar" class="btn btn-principal">Novo leitor</a>
+</div>
+
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Matrícula</th>
+            <th>E-mail</th>
+            <th>Em andamento</th>
+            <th>Saldo de multas</th>
+            <th>Situação</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var leitor in Model.Leitores)
+        {
+            <tr>
+                <td>@leitor.Nome</td>
+                <td>@leitor.Matricula</td>
+                <td>@leitor.Email</td>
+                <td>@leitor.Emprestimos.Count(e => e.Situacao == "EM_ANDAMENTO")</td>
+                <td class="@(leitor.SaldoMultas > 0 ? "texto-multa" : "")">@leitor.SaldoMultas.ToString("C", cultura)</td>
+                <td>
+                    @if (leitor.PodeEmprestar())
+                    {
+                        <span class="selo selo-disponivel">Pode emprestar</span>
+                    }
+                    else
+                    {
+                        <span class="selo selo-atraso">Bloqueado</span>
+                    }
+                </td>
+                <td class="text-end text-nowrap">
+                    <a asp-page="Editar" asp-route-id="@leitor.Id" class="btn btn-sm btn-secundario">Editar</a>
+                    <a asp-page="Excluir" asp-route-id="@leitor.Id" class="btn btn-sm btn-secundario">Excluir</a>
+                    <a asp-page="Avisos" asp-route-id="@leitor.Id" class="btn btn-sm btn-principal">Avisos</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

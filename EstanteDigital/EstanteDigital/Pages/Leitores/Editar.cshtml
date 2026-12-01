@@ -1,0 +1,38 @@
+@page "{id:int}"
+@model EstanteDigital.Pages.Leitores.EditarModel
+@{
+    ViewData["Title"] = "Editar leitor";
+}
+
+<h1 class="titulo-pagina">Editar leitor</h1>
+
+<div class="ficha col-md-8">
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Leitor.Nome" class="form-label">Nome</label>
+            <input asp-for="Leitor.Nome" class="form-control" />
+            <span asp-validation-for="Leitor.Nome" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Leitor.Email" class="form-label">E-mail</label>
+            <input asp-for="Leitor.Email" class="form-control" />
+            <span asp-validation-for="Leitor.Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Leitor.Matricula" class="form-label">Matrícula</label>
+            <input asp-for="Leitor.Matricula" class="form-control" />
+            <span asp-validation-for="Leitor.Matricula" class="text-danger"></span>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="Leitor.Bloqueado" class="form-check-input" />
+            <label asp-for="Leitor.Bloqueado" class="form-check-label">Bloqueado</label>
+        </div>
+        <button type="submit" class="btn btn-principal">Salvar</button>
+        <a asp-page="Index" class="btn btn-secundario">Cancelar</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

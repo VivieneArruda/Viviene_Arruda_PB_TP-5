@@ -1,0 +1,42 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Balcão";
+}
+
+<h1 class="titulo-pagina">Balcão</h1>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="ficha text-center">
+            <div class="rotulo">Livros no acervo</div>
+            <div class="numero-card">@Model.Resumo.Livros</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="ficha text-center">
+            <div class="rotulo">Exemplares disponíveis</div>
+            <div class="numero-card">@Model.Resumo.ExemplaresDisponiveis</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="ficha text-center">
+            <div class="rotulo">Empréstimos em andamento</div>
+            <div class="numero-card">@Model.Resumo.EmprestimosEmAndamento</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="ficha text-center">
+            <div class="rotulo">Empréstimos em atraso</div>
+            <div class="numero-card @(Model.Resumo.EmprestimosEmAtraso > 0 ? "alerta" : "")">@Model.Resumo.EmprestimosEmAtraso</div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mt-3">Atalhos</h4>
+<div class="row">
+    <div class="col-md-3"><a class="ficha atalho" href="/Acervo">📖 Acervo</a></div>
+    <div class="col-md-3"><a class="ficha atalho" href="/Devolucao">↩️ Devolução</a></div>
+    <div class="col-md-3"><a class="ficha atalho" href="/Reservas">🔖 Reservas</a></div>
+    <div class="col-md-3"><a class="ficha atalho" href="/Relatorio">📊 Relatório</a></div>
+</div>

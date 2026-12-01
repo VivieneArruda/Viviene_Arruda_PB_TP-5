@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EstanteDigital.Tests/EstanteDigital.Tests.csproj" />
+  <Project Path="EstanteDigital/EstanteDigital.csproj" />
+</Solution>

@@ -1,0 +1,82 @@
+@page
+@model EstanteDigital.Pages.Emprestimos.IndexModel
+@{
+    ViewData["Title"] = "Empréstimos";
+}
+
+<h1 class="titulo-pagina">Empréstimos</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <select asp-for="Filtro" class="form-select">
+            <option value="">Todos</option>
+            <option value="andamento">Em andamento</option>
+            <option value="atraso">Em atraso</option>
+            <option value="concluidos">Concluídos</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-principal">Filtrar</button>
+    </div>
+</form>
+
+@if (Model.Emprestimos.Count == 0)
+{
+    <p>Nenhum empréstimo encontrado.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Leitor</th>
+                <th>Livro</th>
+                <th>Código</th>
+                <th>Retirada</th>
+                <th>Prevista</th>
+                <th>Situação</th>
+                <th>Renovado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var emprestimo in Model.Emprestimos)
+            {
+                <tr>
+                    <td>@emprestimo.Leitor?.Nome</td>
+                    <td>@emprestimo.Exemplar?.Livro?.Titulo</td>
+                    <td>@emprestimo.Exemplar?.CodigoBarras</td>
+                    <td>@emprestimo.DataRetirada.ToString("dd/MM/yyyy")</td>
+                    <td>@emprestimo.DataPrevistaDevolucao.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @if (emprestimo.EstaAtrasado(Model.Hoje))
+                        {
+                            <span class="selo selo-atraso">Em atraso</span>
+                        }
+                        else if (emprestimo.Situacao == "EM_ANDAMENTO")
+                        {
+                            <span class="selo selo-emprestado">Em andamento</span>
+                        }
+                        else if (emprestimo.Situacao == "CONCLUIDO_COM_ATRASO")
+                        {
+                            <span>Concluído com atraso</span>
+                        }
+                        else
+                        {
+                            <span>Concluído</span>
+                        }
+                    </td>
+                    <td>@(emprestimo.Renovado ? "Sim" : "Não")</td>
+                    <td>
+                        @if (emprestimo.Situacao == "EM_ANDAMENTO")
+                        {
+                            <form method="post" asp-page-handler="Renovar" asp-route-id="@emprestimo.Id" asp-route-filtro="@Model.Filtro">
+                                <button type="submit" class="btn btn-sm btn-secundario">Renovar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

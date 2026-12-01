@@ -1,0 +1,46 @@
+@page
+@model EstanteDigital.Pages.Reservas.IndexModel
+@{
+    ViewData["Title"] = "Reservas";
+}
+
+<h1 class="titulo-pagina">Reservas</h1>
+
+@if (Model.Reservas.Count == 0)
+{
+    <p>Nenhuma reserva ativa.</p>
+}
+else
+{
+    @foreach (var grupo in Model.Reservas.GroupBy(r => r.Livro?.Titulo))
+    {
+        <div class="ficha">
+            <h5>@grupo.Key</h5>
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>Posição</th>
+                        <th>Leitor</th>
+                        <th>Data</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var reserva in grupo)
+                    {
+                        <tr>
+                            <td>@reserva.PosicaoFila</td>
+                            <td>@reserva.Leitor?.Nome</td>
+                            <td>@reserva.DataReserva.ToString("dd/MM/yyyy")</td>
+                            <td class="text-end">
+                                <form method="post" asp-page-handler="Cancelar" asp-route-id="@reserva.Id">
+                                    <button type="submit" class="btn btn-sm btn-secundario">Cancelar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}
